@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Вывоз Ozon" />
+  <meta name="theme-color" content="#1f4e78" />
+  <title>Трекер вывоза Ozon FBO — ШУШАРЫ_36</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1f4e78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1f4e78 0%, #2563eb 100%);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 22px; }
+    .header .sub { opacity: 0.92; font-size: 14px; }
+    .deadline-box {
+      background: rgba(255,255,255,0.16);
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .deadline-box .big { font-size: 22px; font-weight: 700; }
+    .alert {
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border-left: 6px solid;
+    }
+    .alert-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .alert-danger { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+    .alert-warn { background: #fff7ed; border-color: #ea580c; color: #7c2d12; }
+    .alert-ok { background: #f8fafc; border-color: #64748b; color: #334155; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .kpi.active { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37,99,235,0.14); }
+    .kpi-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--primary); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      min-width: 260px;
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 700;
+    }
+    td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    .center { text-align: center; }
+    .nowrap { white-space: nowrap; }
+    .row-ready { background: #fef2f2; }
+    .row-soon { background: #fff7ed; }
+    .row-transit { background: #ffffff; }
+    .row-tight { background: #fefce8; }
+    .row-late { background: #fff1f2; color: #881337; }
+    .row-done { background: #f0fdf4; }
+    .row-cancel { background: #f3f4f6; color: #6b7280; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-orange { background: #ffedd5; color: #9a3412; }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-gray { background: #e5e7eb; color: #374151; }
+    .footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .refresh-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .header { padding: 16px; border-radius: 12px; }
+      .header h1 { font-size: 18px; }
+      .deadline-box { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .deadline-box .big { font-size: 18px; }
+      .kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .kpi { padding: 10px 12px; }
+      .kpi-val { font-size: 20px; }
+      .panel { padding: 12px; }
+      .search-input { width: 100%; min-width: 0; }
+      table { font-size: 12px; }
+      th, td { padding: 7px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Вывоз FBO со складов Ozon → ПВЗ ШУШАРЫ_36 </h1>
+        <div class="sub">Адрес ПВЗ: Санкт-Петербург, посёлок Шушары, Первомайская ул., 19к1 · Обновлено: 18.12.2026 17:49 МСК (автообновление каждые 2 ч)</div>
+      </div>
+      <div class="deadline-box">
+        <div>
+          <div>Дедлайн акции FBO: <strong>31.12.2026</strong></div>
+          <div class="big">Осталось 13 дн.</div>
+        </div>
+        <button class="refresh-btn" type="button" onclick="location.reload()">🔄 Обновить</button>
+      </div>
+    </div>
+
+    
+            <div class="alert alert-ok">
+              <div class="alert-title">🔴 Готово к выдаче: пока 0 заявок</div>
+              <div>На текущий момент в ПВЗ ШУШАРЫ_36 ещё ничего не приехало. Как только статус изменится на «Готово к выдаче», здесь появится срочное предупреждение (1 бесплатный день хранения).</div>
+            </div>
+            
+
+    <div class="kpis">
+      <div class="kpi active" onclick="filterBy('ALL', this)">
+        <div class="kpi-label">📦 Все заявки</div>
+        <div class="kpi-val">26</div>
+        <div class="kpi-sub">68 шт</div>
+      </div>
+      <div class="kpi" onclick="filterBy('READY', this)">
+        <div class="kpi-label">🔴 Готово к выдаче</div>
+        <div class="kpi-val">0</div>
+        <div class="kpi-sub">0 шт · 1 беспл. день!</div>
+      </div>
+      <div class="kpi" onclick="filterBy('SOON_1_2D', this)">
+        <div class="kpi-label">🟠 Приедет за 1–2 дня</div>
+        <div class="kpi-val">0</div>
+        <div class="kpi-sub">0 шт · одной поездкой</div>
+      </div>
+      <div class="kpi" onclick="filterBy('IN_TRANSIT', this)">
+        <div class="kpi-label">🔵 В пути / на сборке</div>
+        <div class="kpi-val">26</div>
+        <div class="kpi-sub">68 шт · успевает ≤29.12: 19</div>
+      </div>
+      <div class="kpi" onclick="filterBy('RISK', this)">
+        <div class="kpi-label">⚠️ Впритык / после 31.12</div>
+        <div class="kpi-val">7</div>
+        <div class="kpi-sub">16 шт</div>
+      </div>
+      <div class="kpi" onclick="filterBy('COMPLETED', this)">
+        <div class="kpi-label">🟢 Выдано</div>
+        <div class="kpi-val">0</div>
+        <div class="kpi-sub">0 шт</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📅 Календарь прибытия в ПВЗ ШУШАРЫ_36 (когда лучше ехать забирать)</h2>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата в ПВЗ</th>
+            <th>Оценка срока</th>
+            <th class="center">Заявок</th>
+            <th class="center">Штук</th>
+            <th>Склады отправления</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="nowrap"><strong>23.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">2</td>
+              <td class="center"><strong>4</strong></td>
+              <td>ХОРУГВИНО_РФЦ (2 шт), ЯРОСЛАВЛЬ_РФЦ (2 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>24.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">4</td>
+              <td class="center"><strong>15</strong></td>
+              <td>ВАТУТИНКИ_РФЦ (8 шт), ГРИВНО_РФЦ (2 шт), ПЕТРОВСКОЕ_РФЦ (1 шт), ТВЕРЬ_РФЦ (4 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>25.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">4</td>
+              <td class="center"><strong>8</strong></td>
+              <td>ВОЛГОГРАД_РФЦ (2 шт), ВОРОНЕЖ_2_РФЦ (1 шт), ЕКАТЕРИНБУРГ_РФЦ_НОВЫЙ (4 шт), ЖУКОВСКИЙ_РФЦ (1 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>26.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">4</td>
+              <td class="center"><strong>7</strong></td>
+              <td>НЕВИННОМЫССК_РФЦ (1 шт), ОРЕНБУРГ_РФЦ (2 шт), РОСТОВ_НА_ДОНУ_2_РФЦ (2 шт), УФА_РФЦ (2 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>27.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">3</td>
+              <td class="center"><strong>15</strong></td>
+              <td>ПЕРМЬ_РФЦ (2 шт), ТЮМЕНЬ_РФЦ (11 шт), ЧЕЛЯБИНСК_РФЦ (2 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>28.12.2026</strong></td>
+              <td><span class="badge badge-green">Успевает до 31.12</span></td>
+              <td class="center">2</td>
+              <td class="center"><strong>3</strong></td>
+              <td>КЕМЕРОВО_РФЦ (2 шт), КРАСНОЯРСК_МРФЦ (1 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>30.12.2026</strong></td>
+              <td><span class="badge badge-yellow">Впритык к 31.12</span></td>
+              <td class="center">1</td>
+              <td class="center"><strong>3</strong></td>
+              <td>СПБ_ПОРОШКИНО_РФЦ (3 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>01.01.2027</strong></td>
+              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
+              <td class="center">2</td>
+              <td class="center"><strong>2</strong></td>
+              <td>НИЖНИЙ_НОВГОРОД_2_РФЦ (1 шт), НИЖНИЙ_НОВГОРОД_РФЦ (1 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>03.01.2027</strong></td>
+              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
+              <td class="center">1</td>
+              <td class="center"><strong>2</strong></td>
+              <td>ХАБАРОВСК_2_РФЦ (2 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>04.01.2027</strong></td>
+              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
+              <td class="center">1</td>
+              <td class="center"><strong>4</strong></td>
+              <td>АРТЕМ_МРФЦ (4 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>06.01.2027</strong></td>
+              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
+              <td class="center">1</td>
+              <td class="center"><strong>4</strong></td>
+              <td>КРАСНОЯРСК_СТАРЦЕВО_РФЦ (4 шт)</td>
+            </tr>
+            
+            <tr>
+              <td class="nowrap"><strong>21.01.2027</strong></td>
+              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
+              <td class="center">1</td>
+              <td class="center"><strong>1</strong></td>
+              <td>САМАРА_РФЦ (1 шт)</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <h2 style="margin:0;">📋 Все заявки на вывоз</h2>
+        <input class="search-input" type="text" placeholder="Поиск по складу, № заявки, статусу..." oninput="searchRows(this.value)" />
+      </div>
+      <div class="table-wrap">
+      <table id="ordersTable">
+        <thead>
+          <tr>
+            <th>Группа</th>
+            <th>№ заявки</th>
+            <th>Склад отправления</th>
+            <th>Статус Ozon</th>
+            <th class="center">Дата в ПВЗ</th>
+            <th>До 31.12.2026</th>
+            <th class="center">Шт</th>
+            <th>Что делать</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251960 хоругвино_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251960</strong></td>
+              <td><strong>ХОРУГВИНО_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">23.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 23.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252080 ярославль_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252080</strong></td>
+              <td><strong>ЯРОСЛАВЛЬ_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">23.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 23.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35250494 ватутинки_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35250494</strong></td>
+              <td><strong>ВАТУТИНКИ_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">24.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>8</strong></td>
+              <td>Ожидается 24.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251564 гривно_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251564</strong></td>
+              <td><strong>ГРИВНО_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">24.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 24.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252110 петровское_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252110</strong></td>
+              <td><strong>ПЕТРОВСКОЕ_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">24.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Ожидается 24.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251167 тверь_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251167</strong></td>
+              <td><strong>ТВЕРЬ_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">24.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>4</strong></td>
+              <td>Ожидается 24.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251785 волгоград_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251785</strong></td>
+              <td><strong>ВОЛГОГРАД_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">25.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 25.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252225 воронеж_2_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252225</strong></td>
+              <td><strong>ВОРОНЕЖ_2_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">25.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Ожидается 25.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251024 екатеринбург_рфц_новый передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251024</strong></td>
+              <td><strong>ЕКАТЕРИНБУРГ_РФЦ_НОВЫЙ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">25.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>4</strong></td>
+              <td>Ожидается 25.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252250 жуковский_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252250</strong></td>
+              <td><strong>ЖУКОВСКИЙ_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">25.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Ожидается 25.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252292 невинномысск_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252292</strong></td>
+              <td><strong>НЕВИННОМЫССК_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">26.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Ожидается 26.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251831 оренбург_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251831</strong></td>
+              <td><strong>ОРЕНБУРГ_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">26.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 26.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251875 ростов_на_дону_2_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251875</strong></td>
+              <td><strong>РОСТОВ_НА_ДОНУ_2_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">26.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 26.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251891 уфа_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251891</strong></td>
+              <td><strong>УФА_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">26.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 26.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251856 пермь_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251856</strong></td>
+              <td><strong>ПЕРМЬ_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">27.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 27.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35250183 тюмень_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35250183</strong></td>
+              <td><strong>ТЮМЕНЬ_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">27.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>11</strong></td>
+              <td>Ожидается 27.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252008 челябинск_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252008</strong></td>
+              <td><strong>ЧЕЛЯБИНСК_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">27.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 27.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35251738 кемерово_рфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251738</strong></td>
+              <td><strong>КЕМЕРОВО_РФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">28.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Ожидается 28.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-transit" data-tags="IN_TRANSIT" data-search="35252275 красноярск_мрфц передаём в логистику">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252275</strong></td>
+              <td><strong>КРАСНОЯРСК_МРФЦ</strong></td>
+              <td>Передаём в логистику</td>
+              <td class="nowrap center">28.12.2026</td>
+              <td class="nowrap">✅ Успевает до 31.12</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Ожидается 28.12 — успевает для сдачи на FBO до 31.12</td>
+            </tr>
+            
+            <tr class="row-tight" data-tags="IN_TRANSIT RISK" data-search="35251511 спб_порошкино_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251511</strong></td>
+              <td><strong>СПБ_ПОРОШКИНО_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">30.12.2026</td>
+              <td class="nowrap">⚠️ Впритык к 31.12</td>
+              <td class="center"><strong>3</strong></td>
+              <td>Прибытие 30.12 — забрать в день прибытия и сразу сдать на FBO</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35252469 нижний_новгород_2_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252469</strong></td>
+              <td><strong>НИЖНИЙ_НОВГОРОД_2_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">01.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Прибытие 01.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35252450 нижний_новгород_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252450</strong></td>
+              <td><strong>НИЖНИЙ_НОВГОРОД_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">01.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Прибытие 01.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35251936 хабаровск_2_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251936</strong></td>
+              <td><strong>ХАБАРОВСК_2_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">03.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>2</strong></td>
+              <td>Прибытие 03.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35250921 артем_мрфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35250921</strong></td>
+              <td><strong>АРТЕМ_МРФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">04.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>4</strong></td>
+              <td>Прибытие 04.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35251253 красноярск_старцево_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35251253</strong></td>
+              <td><strong>КРАСНОЯРСК_СТАРЦЕВО_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">06.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>4</strong></td>
+              <td>Прибытие 06.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35252488 самара_рфц собирается на складе">
+              <td class="nowrap">🔵 В пути / сборка</td>
+              <td class="nowrap"><strong>35252488</strong></td>
+              <td><strong>САМАРА_РФЦ</strong></td>
+              <td>Собирается на складе</td>
+              <td class="nowrap center">21.01.2027</td>
+              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
+              <td class="center"><strong>1</strong></td>
+              <td>Прибытие 21.01 — после 31.12.2026, не успевает в акцию</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      Excel-трекер сохранён: D:\Агенты\Вывоз ОЗОН\Трекер_вывоза_Озон_ШУШАРЫ_36.xlsx · Чтобы обновить данные, запустите «Обновить_трекер_Озон.bat».
+    </div>
+  </div>
+
+  <script>
+    let currentTag = 'ALL';
+    let currentSearch = '';
+    function applyFilters() {
+      const rows = document.querySelectorAll('#ordersTable tbody tr');
+      rows.forEach(tr => {
+        const tags = (tr.dataset.tags || '').split(' ');
+        const text = tr.dataset.search || '';
+        const matchTag = currentTag === 'ALL' || tags.includes(currentTag);
+        const matchSearch = !currentSearch || text.includes(currentSearch);
+        tr.style.display = (matchTag && matchSearch) ? '' : 'none';
+      });
+    }
+    function filterBy(tag, el) {
+      currentTag = tag;
+      document.querySelectorAll('.kpi').forEach(k => k.classList.remove('active'));
+      el.classList.add('active');
+      applyFilters();
+    }
+    function searchRows(val) {
+      currentSearch = (val || '').trim().toLowerCase();
+      applyFilters();
+    }
+  </script>
+</body>
+</html>
