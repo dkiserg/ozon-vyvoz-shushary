@@ -1,0 +1,63 @@
+name: Обновление дашборда Ozon
+
+on:
+  schedule:
+    # Каждые 2 часа (в GitHub Actions время указано в UTC)
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      force_telegram:
+        description: 'Отправить сводку в Telegram сейчас (для проверки)'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить файлы репозитория
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+
+      - name: Обновить дашборд и проверить Telegram
+        env:
+          OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
+          OZON_API_KEY: ${{ secrets.OZON_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+        run: |
+          MODE="smart"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_telegram }}" = "true" ]; then
+            MODE="always"
+          fi
+          python track_ozon_removals.py \
+            --no-open \
+            --no-notify \
+            --html-output docs/index.html \
+            --state-file docs/state.json \
+            --telegram-mode "$MODE"
+
+      - name: Сохранить обновлённый дашборд в GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html docs/state.json
+          if git diff --cached --quiet; then
+            echo "Изменений в дашборде нет."
+          else
+            git commit -m "chore: update Ozon removal dashboard"
+            git push
+          fi
