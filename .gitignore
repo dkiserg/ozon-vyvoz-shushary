@@ -1,0 +1,9 @@
+.env
+ozon_removal_raw_last.json
+ozon_tracker_error.log
+__pycache__/
+*.py[cod]
+~$*
+*.log
+Трекер_вывоза_Озон_ШУШАРЫ_36.xlsx
+Отчёт_вывоз_Озон_ШУШАРЫ_36.html
