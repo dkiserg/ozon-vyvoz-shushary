@@ -155,7 +155,6 @@ def log_error(message: str) -> None:
 def load_env_file(env_path: Path) -> bool:
     """Загружает переменные из .env без перезаписи уже заданных в окружении."""
     if not env_path.exists():
-        env_path.write_text(ENV_TEMPLATE, encoding="utf-8")
         return False
 
     for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
@@ -2289,17 +2288,17 @@ def main() -> int:
             return 1
         raw_payload = json.loads(args.from_json.read_text(encoding="utf-8"))
     else:
-        if not env_existed:
-            print(
-                f"Создан шаблон файла настроек: {args.env}\n"
-                "Откройте его, впишите реальные OZON_CLIENT_ID и OZON_API_KEY и запустите скрипт снова."
-            )
-            return 1
-
         client_id = os.environ.get("OZON_CLIENT_ID", "").strip()
         api_key = os.environ.get("OZON_API_KEY", "").strip()
         if client_id.lower() in PLACEHOLDER_VALUES or api_key.lower() in PLACEHOLDER_VALUES:
-            msg = f"В файле {args.env} не заполнены ключи Ozon Seller API."
+            if not env_existed:
+                args.env.write_text(ENV_TEMPLATE, encoding="utf-8")
+                print(
+                    f"Создан шаблон файла настроек: {args.env}\n"
+                    "Откройте его, впишите реальные OZON_CLIENT_ID и OZON_API_KEY и запустите скрипт снова."
+                )
+                return 1
+            msg = f"Не заполнены ключи Ozon Seller API (проверьте {args.env} или переменные окружения)."
             log_error(msg)
             print(
                 f"{msg}\nУкажите реальные значения OZON_CLIENT_ID и OZON_API_KEY и запустите скрипт повторно."
