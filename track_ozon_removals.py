@@ -1939,30 +1939,30 @@ def should_send_telegram(
         send = True
         reason = "принудительная отправка"
     else:
-        # 1. Готово к выдаче: при появлении новых или как напоминание в 09:00 / 16:00 МСК
+        # 1. Готово к выдаче: при появлении новых или как напоминание в ~11:00 / ~17:00 МСК
         slot_key = f"{today_iso}:{'am' if now_dt.hour < 14 else 'pm'}"
         new_ready = set(ready_ids) - set(prev_ready_ids)
         if ready_ids and new_ready:
             send = True
             reason = "появились товары «Готово к выдаче»"
-        elif ready_ids and now_dt.hour in (9, 10, 16, 17) and slot_key not in ready_reminded_slots:
+        elif ready_ids and now_dt.hour in (11, 12, 16, 17) and slot_key not in ready_reminded_slots:
             send = True
             reason = "напоминание: товары ждут выдачи в ПВЗ (1 бесплатный день!)"
         # 2. Изменился статус или дата прибытия
         elif changed and prev_snapshot:
             send = True
             reason = "обновились статусы или даты доставки"
-        # 3. Утренняя ежедневная сводка (08:00-10:59 МСК)
-        elif 8 <= now_dt.hour <= 10 and last_digest_date != today_iso:
+        # 3. Ежедневная сводка (после 11:00 МСК: 11:00–13:59)
+        elif 11 <= now_dt.hour <= 13 and last_digest_date != today_iso:
             send = True
-            reason = "утренняя ежедневная сводка"
+            reason = "ежедневная сводка (после 11:00 МСК)"
 
         if send and ready_ids:
             ready_reminded_slots.add(slot_key)
 
     new_state = {
         "updated_at_msk": now_dt.strftime("%Y-%m-%d %H:%M:%S"),
-        "last_digest_date": today_iso if (send and 8 <= now_dt.hour <= 10) else last_digest_date,
+        "last_digest_date": today_iso if (send and 11 <= now_dt.hour <= 13) else last_digest_date,
         "ready_ids": ready_ids,
         "ready_reminded_slots": sorted(ready_reminded_slots),
         "orders": current_snapshot,
