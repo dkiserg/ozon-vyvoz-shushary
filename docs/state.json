@@ -1,5 +1,5 @@
 {
-  "updated_at_msk": "2026-12-19 21:15:25",
+  "updated_at_msk": "2026-12-20 01:52:35",
   "last_digest_date": null,
   "ready_ids": [],
   "ready_reminded_slots": [],
@@ -24,13 +24,13 @@
     },
     "35252110:ПЕТРОВСКОЕ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-24",
       "qty": 1
     },
     "35251167:ТВЕРЬ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-24",
       "qty": 3
     },
@@ -54,7 +54,7 @@
     },
     "35252250:ЖУКОВСКИЙ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-25",
       "qty": 1
     },
