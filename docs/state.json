@@ -1,5 +1,5 @@
 {
-  "updated_at_msk": "2026-12-18 23:25:41",
+  "updated_at_msk": "2026-12-19 04:07:02",
   "last_digest_date": null,
   "ready_ids": [],
   "ready_reminded_slots": [],
@@ -54,7 +54,7 @@
     },
     "35252250:ЖУКОВСКИЙ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Передаём в логистику",
+      "status_raw": "В пути",
       "eta_date": "2026-12-25",
       "qty": 1
     },
@@ -96,7 +96,7 @@
     },
     "35252008:ЧЕЛЯБИНСК_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Передаём в логистику",
+      "status_raw": "В пути",
       "eta_date": "2026-12-27",
       "qty": 2
     },
