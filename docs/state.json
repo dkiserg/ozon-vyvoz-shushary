@@ -1,12 +1,12 @@
 {
-  "updated_at_msk": "2026-12-20 07:29:40",
+  "updated_at_msk": "2026-12-20 14:52:47",
   "last_digest_date": null,
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
     "35252080:ЯРОСЛАВЛЬ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-23",
       "qty": 2
     },
@@ -18,19 +18,19 @@
     },
     "35251564:ГРИВНО_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-24",
       "qty": 1
     },
     "35252110:ПЕТРОВСКОЕ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
+      "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2026-12-24",
       "qty": 1
     },
     "35251167:ТВЕРЬ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
+      "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2026-12-24",
       "qty": 3
     },
@@ -54,7 +54,7 @@
     },
     "35252250:ЖУКОВСКИЙ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
+      "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2026-12-25",
       "qty": 1
     },
