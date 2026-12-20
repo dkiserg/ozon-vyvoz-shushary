@@ -1,11 +1,11 @@
 {
-  "updated_at_msk": "2026-12-20 20:04:51",
+  "updated_at_msk": "2026-12-21 00:20:59",
   "last_digest_date": null,
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
     "35252080:ЯРОСЛАВЛЬ_РФЦ": {
-      "category": "IN_TRANSIT",
+      "category": "SOON_1_2D",
       "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2026-12-23",
       "qty": 2
