@@ -1,6 +1,6 @@
 {
-  "updated_at_msk": "2026-12-21 04:02:15",
-  "last_digest_date": null,
+  "updated_at_msk": "2026-12-21 11:39:42",
+  "last_digest_date": "2026-12-21",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
@@ -24,7 +24,7 @@
     },
     "35251785:ВОЛГОГРАД_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-25",
       "qty": 2
     },
@@ -36,7 +36,7 @@
     },
     "35251024:ЕКАТЕРИНБУРГ_РФЦ_НОВЫЙ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-25",
       "qty": 4
     },
@@ -48,13 +48,13 @@
     },
     "35251831:ОРЕНБУРГ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-26",
       "qty": 2
     },
     "35251875:РОСТОВ_НА_ДОНУ_2_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Собирается на складе",
+      "status_raw": "В пути",
       "eta_date": "2026-12-26",
       "qty": 2
     },
