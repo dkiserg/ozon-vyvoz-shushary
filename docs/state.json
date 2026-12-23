@@ -1,5 +1,5 @@
 {
-  "updated_at_msk": "2026-12-22 21:59:57",
+  "updated_at_msk": "2026-12-23 03:15:39",
   "last_digest_date": "2026-12-21",
   "ready_ids": [],
   "ready_reminded_slots": [],
@@ -24,13 +24,13 @@
     },
     "35250183:ТЮМЕНЬ_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-27",
       "qty": 11
     },
     "35251738:КЕМЕРОВО_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-28",
       "qty": 2
     },
@@ -48,7 +48,7 @@
     },
     "35252469:НИЖНИЙ_НОВГОРОД_2_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Собирается на складе",
+      "status_raw": "Передаём в логистику",
       "eta_date": "2027-01-01",
       "qty": 1
     },
