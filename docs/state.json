@@ -1,6 +1,6 @@
 {
-  "updated_at_msk": "2026-12-23 03:15:39",
-  "last_digest_date": "2026-12-21",
+  "updated_at_msk": "2026-12-23 11:34:34",
+  "last_digest_date": "2026-12-23",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
@@ -42,19 +42,19 @@
     },
     "35251511:СПБ_ПОРОШКИНО_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Собирается на складе",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-30",
       "qty": 3
     },
     "35252469:НИЖНИЙ_НОВГОРОД_2_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Передаём в логистику",
+      "status_raw": "В пути",
       "eta_date": "2027-01-01",
       "qty": 1
     },
     "35252450:НИЖНИЙ_НОВГОРОД_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "Собирается на складе",
+      "status_raw": "В пути",
       "eta_date": "2027-01-01",
       "qty": 1
     },
