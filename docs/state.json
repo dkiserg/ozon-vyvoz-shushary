@@ -1,24 +1,24 @@
 {
-  "updated_at_msk": "2026-12-25 08:46:53",
+  "updated_at_msk": "2026-12-25 16:26:12",
   "last_digest_date": "2026-12-23",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
     "35251891:УФА_РФЦ": {
       "category": "SOON_1_2D",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2026-12-26",
       "qty": 2
     },
     "35252469:НИЖНИЙ_НОВГОРОД_2_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
+      "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2027-01-01",
       "qty": 1
     },
     "35252450:НИЖНИЙ_НОВГОРОД_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2027-01-01",
       "qty": 1
     },
