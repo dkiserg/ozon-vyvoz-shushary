@@ -1,5 +1,5 @@
 {
-  "updated_at_msk": "2026-12-25 02:59:54",
+  "updated_at_msk": "2026-12-25 08:46:53",
   "last_digest_date": "2026-12-23",
   "ready_ids": [],
   "ready_reminded_slots": [],
@@ -12,7 +12,7 @@
     },
     "35252469:НИЖНИЙ_НОВГОРОД_2_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "В пути",
+      "status_raw": "На СЦ (В пути)",
       "eta_date": "2027-01-01",
       "qty": 1
     },
