@@ -1,15 +1,9 @@
 {
-  "updated_at_msk": "2026-12-27 15:55:59",
+  "updated_at_msk": "2026-12-27 21:46:20",
   "last_digest_date": "2026-12-23",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
-    "35251936:ХАБАРОВСК_2_РФЦ": {
-      "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
-      "eta_date": "2027-01-03",
-      "qty": 2
-    },
     "35250921:АРТЕМ_МРФЦ": {
       "category": "IN_TRANSIT",
       "status_raw": "В пути",
@@ -153,6 +147,12 @@
       "status_raw": "Получена (Завершено)",
       "eta_date": "2027-01-01",
       "qty": 1
+    },
+    "35251936:ХАБАРОВСК_2_РФЦ": {
+      "category": "COMPLETED",
+      "status_raw": "Получена (Завершено)",
+      "eta_date": "2027-01-03",
+      "qty": 2
     }
   }
 }
