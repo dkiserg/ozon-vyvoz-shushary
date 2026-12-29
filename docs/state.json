@@ -1,6 +1,6 @@
 {
-  "updated_at_msk": "2026-12-29 04:39:50",
-  "last_digest_date": "2026-12-23",
+  "updated_at_msk": "2026-12-29 12:19:27",
+  "last_digest_date": "2026-12-29",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
@@ -12,7 +12,7 @@
     },
     "35251253:КРАСНОЯРСК_СТАРЦЕВО_РФЦ": {
       "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
+      "status_raw": "В пункте выдачи (Можно забирать всё)",
       "eta_date": "2027-01-06",
       "qty": 4
     },
