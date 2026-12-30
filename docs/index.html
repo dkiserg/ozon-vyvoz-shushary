@@ -166,7 +166,7 @@
     <div class="header">
       <div>
         <h1>Вывоз FBO со складов Ozon → ПВЗ ШУШАРЫ_36 </h1>
-        <div class="sub">Адрес ПВЗ: Санкт-Петербург, посёлок Шушары, Первомайская ул., 19к1 · Обновлено: 30.12.2026 08:46 МСК (автообновление каждые 2 ч)</div>
+        <div class="sub">Адрес ПВЗ: Санкт-Петербург, посёлок Шушары, Первомайская ул., 19к1 · Обновлено: 30.12.2026 16:56 МСК (автообновление каждые 2 ч)</div>
       </div>
       <div class="deadline-box">
         <div>
@@ -202,18 +202,18 @@
       </div>
       <div class="kpi" onclick="filterBy('IN_TRANSIT', this)">
         <div class="kpi-label">🔵 В пути / на сборке</div>
-        <div class="kpi-val">2</div>
-        <div class="kpi-sub">5 шт · успевает ≤29.12: 0</div>
+        <div class="kpi-val">1</div>
+        <div class="kpi-sub">1 шт · успевает ≤29.12: 0</div>
       </div>
       <div class="kpi" onclick="filterBy('RISK', this)">
         <div class="kpi-label">⚠️ Впритык / после 31.12</div>
-        <div class="kpi-val">2</div>
-        <div class="kpi-sub">5 шт</div>
+        <div class="kpi-val">1</div>
+        <div class="kpi-sub">1 шт</div>
       </div>
       <div class="kpi" onclick="filterBy('COMPLETED', this)">
         <div class="kpi-label">🟢 Выдано</div>
-        <div class="kpi-val">23</div>
-        <div class="kpi-sub">53 шт</div>
+        <div class="kpi-val">24</div>
+        <div class="kpi-sub">57 шт</div>
       </div>
     </div>
 
@@ -232,14 +232,6 @@
         </thead>
         <tbody>
           
-            <tr>
-              <td class="nowrap"><strong>04.01.2027</strong></td>
-              <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
-              <td class="center">1</td>
-              <td class="center"><strong>4</strong></td>
-              <td>АРТЕМ_МРФЦ (4 шт)</td>
-            </tr>
-            
             <tr>
               <td class="nowrap"><strong>21.01.2027</strong></td>
               <td><span class="badge badge-red">После 31.12 — опоздание</span></td>
@@ -274,17 +266,6 @@
         </thead>
         <tbody>
           
-            <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35250921 артем_мрфц на сц (в пути)">
-              <td class="nowrap">🔵 В пути / сборка</td>
-              <td class="nowrap"><strong>35250921</strong></td>
-              <td><strong>АРТЕМ_МРФЦ</strong></td>
-              <td>На СЦ (В пути)</td>
-              <td class="nowrap center">04.01.2027</td>
-              <td class="nowrap">❌ Риск опоздания (&gt; 31.12)</td>
-              <td class="center"><strong>4</strong></td>
-              <td>Прибытие 04.01 — после 31.12.2026, не успевает в акцию</td>
-            </tr>
-            
             <tr class="row-late" data-tags="IN_TRANSIT RISK" data-search="35252488 самара_рфц собирается на складе">
               <td class="nowrap">🔵 В пути / сборка</td>
               <td class="nowrap"><strong>35252488</strong></td>
@@ -535,6 +516,17 @@
               <td class="nowrap center">03.01.2027</td>
               <td class="nowrap">✅ Выдано</td>
               <td class="center"><strong>2</strong></td>
+              <td>Товар уже забран; сдать на FBO до 31.12.2026</td>
+            </tr>
+            
+            <tr class="row-done" data-tags="COMPLETED RISK" data-search="35250921 артем_мрфц получена (завершено)">
+              <td class="nowrap">🟢 Выдано</td>
+              <td class="nowrap"><strong>35250921</strong></td>
+              <td><strong>АРТЕМ_МРФЦ</strong></td>
+              <td>Получена (Завершено)</td>
+              <td class="nowrap center">04.01.2027</td>
+              <td class="nowrap">✅ Выдано</td>
+              <td class="center"><strong>4</strong></td>
               <td>Товар уже забран; сдать на FBO до 31.12.2026</td>
             </tr>
             

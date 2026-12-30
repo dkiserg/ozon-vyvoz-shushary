@@ -1,15 +1,9 @@
 {
-  "updated_at_msk": "2026-12-30 08:46:03",
+  "updated_at_msk": "2026-12-30 16:56:00",
   "last_digest_date": "2026-12-29",
   "ready_ids": [],
   "ready_reminded_slots": [],
   "orders": {
-    "35250921:АРТЕМ_МРФЦ": {
-      "category": "IN_TRANSIT",
-      "status_raw": "На СЦ (В пути)",
-      "eta_date": "2027-01-04",
-      "qty": 4
-    },
     "35252488:САМАРА_РФЦ": {
       "category": "IN_TRANSIT",
       "status_raw": "Собирается на складе",
@@ -147,6 +141,12 @@
       "status_raw": "Получена (Завершено)",
       "eta_date": "2027-01-03",
       "qty": 2
+    },
+    "35250921:АРТЕМ_МРФЦ": {
+      "category": "COMPLETED",
+      "status_raw": "Получена (Завершено)",
+      "eta_date": "2027-01-04",
+      "qty": 4
     },
     "35251253:КРАСНОЯРСК_СТАРЦЕВО_РФЦ": {
       "category": "COMPLETED",
